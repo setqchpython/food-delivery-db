@@ -1,0 +1,23 @@
+PostgreSQL / PGlite
+id | last_name | first_name | group_number | age
+1 | Иванов | Иван | ИВ-101 | 19
+2 | Петрова | Мария | ИВ-101 | 20
+3 | Сидоров | Алексей | ИВ-102 | 21
+
+id | last_name | first_name | group_number | age
+1 | Иванов | Иван | ИВ-101 | 22
+
+id | last_name | first_name | group_number | age
+1 | Иванов | Иван | ИВ-101 | 22
+2 | Петрова | Мария | ИВ-101 | 20
+
+id | last_name | first_name | subject | age
+1 | Орлова | Елена | Базы данных | 35
+2 | Крылов | Андрей | Численные методы | 41
+
+column_name | data_type | is_nullable | is_identity
+id | integer | NO | YES
+last_name | character varying | NO | NO
+first_name | character varying | NO | NO
+subject | character varying | YES | NO
+age | integer | YES | NO
