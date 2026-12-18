@@ -105,3 +105,5 @@
 
 [Открыть results.txt](results.txt)
 
+
+![Проверка 22 ограничений в PGlite](screens/checks.jpg)
