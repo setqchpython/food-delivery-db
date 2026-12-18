@@ -67,3 +67,22 @@
 Номер заказа и номер блюда образуют единый составной первичный ключ item. Представление totals не создаёт новой зависимости хранения.
 
 
+## 3.5 Ключи и ссылочная целостность
+
+
+
+| Внешний ключ|Родитель|Удаление |
+|---|---|---|
+| dish.restaurant_id|restaurant.restaurant_id|NO ACTION |
+| orders.restaurant_id|restaurant.restaurant_id|NO ACTION |
+| orders.client_id|users.user_id|NO ACTION |
+| orders.courier_id|users.user_id|NO ACTION |
+| item.order_id|orders.order_id|CASCADE |
+| item.dish_id|dish.dish_id|NO ACTION |
+
+Для всех шести ссылок ON UPDATE NO ACTION. Изменение используемого родительского ключа блокируется. Телефон пользователя и пара из кода ресторана и названия блюда образуют альтернативные ключи соответствующих таблиц.
+
+
+Каскад применяется только внутри заказа. Обычная отмена меняет статус, физическое удаление не используется для отмены.
+
+
