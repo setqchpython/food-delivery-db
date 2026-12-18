@@ -18,3 +18,18 @@
 Телефон используется для проверки уникальности и может измениться. Внешние ссылки опираются на стабильные числовые коды.
 
 
+## 3.2 Реляционная схема
+
+
+
+| Таблица|Поля и абстрактные типы|Ограничения |
+|---|---|---|
+| users|user_id число, phone и full_name строки, email строка?, role код, registered_at момент|PK user_id, уникальный phone, четыре роли |
+| restaurant|restaurant_id число, name, address, phone строки, opens, closes время, enabled флаг|PK restaurant_id, открытие раньше закрытия |
+| dish|dish_id и restaurant_id числа, name, category, description? строки, price деньги, available флаг|PK dish_id, FK ресторана, имя уникально в меню, цена от нуля |
+| orders|order_id, restaurant_id, client_id, courier_id? числа, address строка, status код, created_at и delivered_at? моменты, fee и discount деньги|PK order_id, три FK, шесть статусов, время вручения согласовано со статусом |
+| item|order_id и dish_id числа, qty целое, unit_price деньги|Два FK образуют PK, qty больше нуля, цена от нуля |
+
+Знак вопроса означает допустимое отсутствие значения. Остальные поля обязательны. Сумма вычисляется как сумма произведений количества и цены продажи плюс сбор за доставку минус скидка.
+
+
