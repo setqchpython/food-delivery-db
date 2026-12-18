@@ -1,0 +1,112 @@
+Q1
+id | created_at | address
+1 | 2026-11-01T10:00:00.000Z | Улица Мира, д. 1
+6 | 2026-11-02T01:00:00.000Z | Улица Мира, д. 6
+11 | 2026-11-02T16:00:00.000Z | Улица Мира, д. 11
+16 | 2026-11-03T07:00:00.000Z | Улица Мира, д. 16
+21 | 2026-11-03T22:00:00.000Z | Улица Мира, д. 21
+26 | 2026-11-04T13:00:00.000Z | Улица Мира, д. 26
+31 | 2026-11-05T04:00:00.000Z | Улица Мира, д. 31
+36 | 2026-11-05T19:00:00.000Z | Улица Мира, д. 36
+8 rows
+
+Q2
+title | qty | unit_price | subtotal
+Салат | 2 | 180.00 | 360.00
+Паста | 1 | 410.00 | 410.00
+2 rows
+
+Q3
+id | full_name | status | amount
+33 | Клиент 4 | done | 1320.00
+18 | Клиент 4 | done | 610.00
+3 | Клиент 4 | done | 770.00
+3 rows
+
+Q4
+id | address | created_at
+2 | Улица Мира, д. 2 | 2026-11-01T13:00:00.000Z
+1 rows
+
+Q5
+day | deliveries | revenue | avg_check
+2026-11-01T00:00:00.000Z | 2 | 1300.00 | 650.00
+2026-11-02T00:00:00.000Z | 2 | 2010.00 | 1005.00
+2026-11-03T00:00:00.000Z | 4 | 3480.00 | 870.00
+2026-11-04T00:00:00.000Z | 3 | 1470.00 | 490.00
+2026-11-05T00:00:00.000Z | 3 | 3250.00 | 1083.33
+2026-11-06T00:00:00.000Z | 2 | 1400.00 | 700.00
+6 rows
+
+Q6
+title | portions
+Салат | 5
+Сырники | 5
+Суп | 5
+Роллы | 5
+Плов | 4
+5 rows
+
+Q7
+full_name | completed | minutes
+Курьер 1 | 2 | 33.5
+Курьер 2 | 2 | 31.0
+Курьер 3 | 2 | 28.5
+Курьер 4 | 2 | 28.5
+Курьер 5 | 2 | 28.5
+Курьер 6 | 2 | 38.5
+Курьер 7 | 2 | 36.0
+Курьер 8 | 1 | 29.0
+Курьер 9 | 1 | 28.0
+Курьер 10 | 0 | NULL
+10 rows
+
+Q8
+id | amount
+29 | 1580.00
+9 | 1320.00
+33 | 1320.00
+13 | 1270.00
+19 | 970.00
+5 rows
+
+Q9
+id | full_name
+1 | Клиент 1
+2 | Клиент 2
+3 | Клиент 3
+6 | Клиент 6
+7 | Клиент 7
+8 | Клиент 8
+11 | Клиент 11
+12 | Клиент 12
+13 | Клиент 13
+9 rows
+
+Q10
+id
+0 rows
+
+T1 23505 duplicate key value violates unique constraint "customer_pkey"
+
+T2 23503 insert or update on table "item" violates foreign key constraint "item_order_id_fkey"
+
+T3 23505 duplicate key value violates unique constraint "customer_phone_key"
+
+T4 23505 duplicate key value violates unique constraint "courier_phone_key"
+
+T5 23505 duplicate key value violates unique constraint "dish_title_key"
+
+T6 23514 new row for relation "dish" violates check constraint "positive_price"
+
+T7 23514 new row for relation "orders" violates check constraint "allowed_status"
+
+T8 23514 new row for relation "orders" violates check constraint "assigned"
+
+T9 23514 new row for relation "orders" violates check constraint "completion"
+
+T10 23514 new row for relation "orders" violates check constraint "chronology"
+
+T11 23514 new row for relation "item" violates check constraint "units"
+
+T12 23514 new row for relation "item" violates check constraint "sale_price"
