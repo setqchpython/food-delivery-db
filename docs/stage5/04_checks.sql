@@ -1,0 +1,23 @@
+-- В новой сессии выполнять отдельно с autocommit. Каждая команда должна вернуть ошибку.
+INSERT INTO delivery.users(user_id,phone,role,full_name) VALUES(1,'X','client','X');
+UPDATE delivery.dish SET name=NULL WHERE dish_id=1;
+UPDATE delivery.users SET phone='TEST-1' WHERE user_id=2;
+UPDATE delivery.dish SET price=-1 WHERE dish_id=1;
+UPDATE delivery.orders SET courier_id=18 WHERE order_id=33;
+UPDATE delivery.orders SET status='done' WHERE order_id=33;
+UPDATE delivery.orders SET discount=10000 WHERE order_id=33;
+DELETE FROM delivery.item WHERE order_id=33;
+UPDATE delivery.orders SET status='on_way' WHERE order_id=25;
+UPDATE delivery.item SET qty=0 WHERE order_id=33;
+INSERT INTO delivery.orders(client_id,restaurant_id,address,created_at) VALUES(1,10,'X','2026-11-01 12:00+03');
+INSERT INTO delivery.orders(client_id,restaurant_id,address,created_at) VALUES(1,1,'X',now()+interval '1 day');
+INSERT INTO delivery.dish(restaurant_id,name,price,category) VALUES(999,'X',1,'X');
+UPDATE delivery.restaurant SET closes=opens WHERE restaurant_id=1;
+INSERT INTO delivery.users(phone,full_name,role) VALUES('xxx','X','bad');
+UPDATE delivery.orders SET status='bad' WHERE order_id=33;
+UPDATE delivery.orders SET fee=-1 WHERE order_id=33;
+UPDATE delivery.orders SET discount=-1 WHERE order_id=33;
+UPDATE delivery.orders SET delivered_at=created_at WHERE order_id=33;
+UPDATE delivery.orders SET status='done', delivered_at=created_at-interval '1 hour' WHERE order_id=21;
+UPDATE delivery.item SET unit_price=-1 WHERE order_id=33;
+INSERT INTO delivery.item(order_id,dish_id,qty) VALUES(33,1,1);
